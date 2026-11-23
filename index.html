@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A la lumbre | Arroces en directo para eventos</title>
+<meta name="description" content="Arroces cocinados en directo para eventos privados en Sevilla y Huelva.">
+
+<style>
+:root {
+    --blue: #2049aa;
+    --text: #242528;
+    --muted: #666;
+    --line: #e2e2e2;
+    --soft: #f4f5f7;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: white;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: 4px;
+}
+
+header {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.navbar {
+    max-width: 1050px;
+    margin: auto;
+    padding: 23px 30px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.accent { color: var(--blue); }
+
+nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+nav a {
+    font-size: .9rem;
+    text-decoration: none;
+    color: var(--muted);
+}
+
+nav a:hover { color: var(--blue); }
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 65px 30px;
+}
+
+/* PORTADA */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 55px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: .85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+    margin: 18px 0 20px;
+}
+
+h2 {
+    font-size: 1.75rem;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+h3 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 1.15rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: .95rem;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid var(--blue);
+}
+
+.button.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.button.primary:hover { background: #183a8a; }
+
+.button.secondary:hover { background: var(--soft); }
+
+/* FOTOS (si no existe la imagen, se ve un hueco gris) */
+.photo {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--soft);
+    display: block;
+}
+
+.photo-box {
+    position: relative;
+    background: var(--soft);
+    aspect-ratio: 1;
+}
+
+.photo-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-box span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* CIFRAS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.stat strong {
+    color: var(--blue);
+    font-size: 1.6rem;
+    display: block;
+}
+
+.stat span {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+/* SECCIONES */
+section {
+    margin-top: 35px;
+    padding: 20px 0 35px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+
+.number {
+    color: var(--blue);
+    font-size: .85rem;
+    font-weight: bold;
+}
+
+.intro {
+    max-width: 680px;
+    margin-top: 0;
+}
+
+/* CÓMO FUNCIONA */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.step .step-number {
+    color: var(--blue);
+    font-weight: bold;
+    font-size: .85rem;
+}
+
+.step p {
+    margin: 6px 0 0;
+    font-size: .95rem;
+    color: var(--muted);
+}
+
+/* CARTA */
+.entry {
+    display: grid;
+    grid-template-columns: 175px 1fr;
+    gap: 25px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.entry:first-of-type { border-top: none; }
+
+.entry.dish { grid-template-columns: 1fr; }
+
+.tag {
+    color: var(--muted);
+    font-size: .85rem;
+    padding-top: 3px;
+}
+
+.description {
+    margin: 5px 0 0;
+    font-size: .95rem;
+    color: var(--muted);
+}
+
+.note {
+    font-size: .9rem;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* EVENTOS */
+.list {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.list li::marker { color: var(--blue); }
+
+/* GALERÍA */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+/* CONTACTO */
+.contact-box {
+    background: var(--soft);
+    padding: 40px;
+}
+
+.contact-box h2 { margin-bottom: 10px; }
+
+.contact-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-size: .95rem;
+    margin-top: 18px;
+}
+
+footer {
+    max-width: 990px;
+    margin: 0 auto;
+    padding: 20px 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+/* MÓVIL */
+@media (max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 22px;
+    }
+
+    .brand { width: 100%; }
+
+    main { padding: 35px 22px; }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .hero .photo-box {
+        grid-row: 1;
+    }
+
+    .stats { gap: 12px; }
+
+    .stat strong { font-size: 1.2rem; }
+
+    .steps { grid-template-columns: 1fr; gap: 18px; }
+
+    .entry {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+
+    .contact-box { padding: 28px 22px; }
+
+    h2 { font-size: 1.45rem; }
+
+    footer { margin: 0 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <a class="brand" href="#">A la lumbre<span class="accent">.</span></a>
+
+        <nav>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#carta">Arroces</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+    <div class="hero">
+        <div>
+            <p class="eyebrow">Arroces en directo · Sevilla y Huelva</p>
+
+            <h1>El arroz se hace<br>en tu casa<span class="accent">.</span></h1>
+
+            <p class="subtitle">
+                Llevamos la paellera, el fuego y el producto a tu evento.
+                Tú y tus invitados solo tenéis que disfrutar
+                (y pelearos por el socarrat).
+            </p>
+
+            <div class="buttons">
+                <a class="button primary" href="https://wa.me/34644304865?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20un%20evento" target="_blank" rel="noopener">
+                    Pedir presupuesto ↗
+                </a>
+                <a class="button secondary" href="#carta">Ver arroces</a>
+            </div>
+        </div>
+
+        <div class="photo-box">
+            <span>Foto principal</span>
+            <img src="portada.jpg" alt="Arroz cocinado a la lumbre en un evento" onerror="this.remove()">
+        </div>
+    </div>
+
+    <!-- CIFRAS -->
+    <div class="stats">
+        <div class="stat">
+            <strong>Hasta 60</strong>
+            <span>Personas por evento</span>
+        </div>
+        <div class="stat">
+            <strong>En directo</strong>
+            <span>Cocinado delante de tus invitados</span>
+        </div>
+        <div class="stat">
+            <strong>Sevilla y Huelva</strong>
+            <span>Y nos movemos si hace falta</span>
+        </div>
+    </div>
+
+    <!-- LA EXPERIENCIA -->
+    <section id="experiencia">
+        <div class="section-heading">
+            <span class="number">01</span>
+            <h2>La experiencia<span class="accent">.</span></h2>
+        </div>
+
+        <p class="intro">
+            No llevamos un arroz hecho en una cocina: lo cocinamos
+            en tu casa, en tu finca o donde celebres, a la vista de todos.
+            El olor, el fuego y la paellera en el centro forman parte
+            del evento.
+        </p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="step-number">1 · Hablamos</span>
+                <h3>Nos cuentas tu evento</h3>
+                <p>Fecha, lugar, número de personas y qué te apetece.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">2 · Preparamos</span>
+                <h3>Nos encargamos de todo</h3>
+                <p>Compra del producto, material, fuego y paelleras.</p>
+            </div>
+            <div class="step">
+                <span class="step-number">3 · A la lumbre</span>
+                <h3>Cocinamos en directo</h3>
+                <p>Servimos el arroz recién hecho, en su punto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARTA -->
+    <section id="carta">
+        <div class="section-heading">
+            <span class="number">02</span>
+            <h2>Arroces<span class="accent">.</span></h2>
+        </div>
+
+        <article class="entry dish">
+            <div>
+                <h3>Secreto, morcilla y miel</h3>
+                <p class="description">Secreto ibérico y morcilla, con el contrapunto dulce de la miel.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Secreto y setas al Pedro Ximénez</h3>
+                <p class="description">Secreto ibérico y setas, con un toque de Pedro Ximénez.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Sobrasada, choco y pulpo</h3>
+                <p class="description">La sobrasada se junta con el choco y el pulpo.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Pollo al ajillo, costillas y verduras</h3>
+                <p class="description">Pollo al ajillo, costillas y verduras de temporada.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Arroz negro</h3>
+                <p class="description">Con tinta y todo el sabor del mar.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Pato y foie</h3>
+                <p class="description">Pato y foie para la ocasión especial.</p>
+            </div>
+        </article>
+
+        <article class="entry dish">
+            <div>
+                <h3>Arroz al señorito</h3>
+                <p class="description">Todo pelado: solo tienes que comer.</p>
+            </div>
+        </article>
+
+        <p class="note">
+            ¿Tienes algo especial en mente? Pregúntanos y lo preparamos.
+        </p>
+    </section>
+
+    <!-- EVENTOS -->
+    <section id="eventos">
+        <div class="section-heading">
+            <span class="number">03</span>
+            <h2>Eventos<span class="accent">.</span></h2>
+        </div>
+
+        <article class="entry">
+            <div class="tag">Para qué</div>
+            <div>
+                Cumpleaños, comidas familiares, reuniones de amigos,
+                celebraciones en el campo y eventos de empresa.
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="tag">Cuántos</div>
+            <div>Grupos de hasta 60 personas.</div>
+        </article>
+
+        <article class="entry">
+            <div class="tag">Dónde</div>
+            <div>
+                Sevilla y Huelva. Si tu evento es en otro sitio,
+                escríbenos y lo vemos.
+            </div>
+        </article>
+
+        <article class="entry">
+            <div class="tag">Qué incluye</div>
+            <div>
+                <ul class="list">
+                    <li>Producto fresco y compra previa.</li>
+                    <li>Paelleras, fuego y material de cocina.</li>
+                    <li>Cocinado en directo y servicio del arroz.</li>
+                </ul>
+            </div>
+        </article>
+    </section>
+
+    <!-- GALERÍA (pendiente: subir foto1.jpg ... foto6.jpg) -->
+    <section id="galeria">
+        <div class="section-heading">
+            <span class="number">04</span>
+            <h2>Galería<span class="accent">.</span></h2>
+        </div>
+
+        <div class="gallery">
+            <div class="photo-box"><span>Foto 1</span><img src="foto1.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 2</span><img src="foto2.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 3</span><img src="foto3.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 4</span><img src="foto4.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 5</span><img src="foto5.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 6</span><img src="foto6.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="border-bottom: none;">
+        <div class="contact-box">
+            <h2>¿Hacemos un arroz<span class="accent">?</span></h2>
+            <p style="margin: 0;">
+                Escríbenos con la fecha, el lugar y el número de personas
+                y te pasamos presupuesto.
+            </p>
+
+            <div class="buttons">
+                <a class="button primary" href="https://wa.me/34644304865?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20un%20evento" target="_blank" rel="noopener">
+                    WhatsApp ↗
+                </a>
+                <a class="button secondary" href="https://www.instagram.com/arrocesalalumbre/" target="_blank" rel="noopener">
+                    Instagram ↗
+                </a>
+            </div>
+
+            <div class="contact-links">
+                <a href="tel:+34644304865">+34 644 30 48 65</a>
+                <a href="https://www.instagram.com/arrocesalalumbre/" target="_blank" rel="noopener">@arrocesalalumbre</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 A la lumbre · Arroces en directo ·
+    <a href="https://www.instagram.com/arrocesalalumbre/" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+</body>
+</html>
