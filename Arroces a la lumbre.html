@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Inter:wght@400;600;700&display=swap">
+<meta name="theme-color" content="#353822">
 <title>A la lumbre | Arroces en directo para eventos</title>
 <meta name="description" content="Arroces cocinados en directo para eventos privados en Sevilla y Huelva.">
 
@@ -55,6 +61,16 @@ header {
     color: var(--text);
     text-decoration: none;
     margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.35rem;
+}
+
+.brand img {
+    height: 64px;
+    width: auto;
+    display: block;
 }
 
 .accent { color: var(--blue); }
@@ -284,6 +300,15 @@ section {
 .list li::marker { color: var(--blue); }
 
 /* GALERÍA */
+.gallery-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--soft);
+    margin-bottom: 14px;
+}
+
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -323,6 +348,7 @@ footer {
     }
 
     .brand { width: 100%; }
+    .brand img { height: 56px; }
 
     main { padding: 35px 22px; }
 
@@ -354,6 +380,15 @@ footer {
 
     footer { margin: 0 22px; }
 }
+
+/* ESTILO: verde oliva, crema y oro */
+:root{--blue:#C9A35A;--text:#EFE6D6;--muted:#C2B8A3;--line:#4C4F36;--soft:#2C2F1C}
+body{background:#353822;color:#EFE6D6;font-family:Inter,Arial,sans-serif}
+header{background:#353822}
+h1,h2,.brand,.stat strong{font-family:Cardo,Georgia,serif;font-weight:400}
+.brand img{filter:invert(1) sepia(.25)}
+.button.primary{color:#1E1A12}
+.button.primary:hover{background:#b48d45}
 </style>
 </head>
 
@@ -361,7 +396,7 @@ footer {
 
 <header>
     <div class="navbar">
-        <a class="brand" href="#">A la lumbre<span class="accent">.</span></a>
+        <a class="brand" href="#"><img src="logo.png" alt="" aria-hidden="true"><span>A la lumbre<span class="accent">.</span></span></a>
 
         <nav>
             <a href="#experiencia">Experiencia</a>
@@ -397,14 +432,14 @@ footer {
 
         <div class="photo-box">
             <span>Foto principal</span>
-            <img src="portada.jpg" alt="Arroz cocinado a la lumbre en un evento" onerror="this.remove()">
+            <img src="img/portada.jpg" alt="Arroz cocinado a la lumbre en un evento" onerror="this.remove()">
         </div>
     </div>
 
     <!-- CIFRAS -->
     <div class="stats">
         <div class="stat">
-            <strong>Hasta 60</strong>
+            <strong>Hasta 150</strong>
             <span>Personas por evento</span>
         </div>
         <div class="stat">
@@ -528,7 +563,7 @@ footer {
 
         <article class="entry">
             <div class="tag">Cuántos</div>
-            <div>Grupos de hasta 60 personas.</div>
+            <div>Grupos de hasta 150 personas.</div>
         </article>
 
         <article class="entry">
@@ -549,22 +584,37 @@ footer {
                 </ul>
             </div>
         </article>
+
+        <article class="entry">
+            <div class="tag">Precio</div>
+            <div>12 € por persona.</div>
+        </article>
+
+        <article class="entry">
+            <div class="tag">Reservas</div>
+            <div>
+                Con una semana de antelación. Todo lo demás lo vemos
+                por teléfono o WhatsApp.
+            </div>
+        </article>
     </section>
 
-    <!-- GALERÍA (pendiente: subir foto1.jpg ... foto6.jpg) -->
+    <!-- GALERÍA -->
     <section id="galeria">
         <div class="section-heading">
             <span class="number">04</span>
             <h2>Galería<span class="accent">.</span></h2>
         </div>
 
+        <video class="gallery-video" src="img/video.mp4" poster="img/video-poster.jpg" autoplay muted loop playsinline aria-label="Vídeo: pimientos sobre el arroz en la paellera"></video>
+
         <div class="gallery">
-            <div class="photo-box"><span>Foto 1</span><img src="foto1.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
-            <div class="photo-box"><span>Foto 2</span><img src="foto2.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
-            <div class="photo-box"><span>Foto 3</span><img src="foto3.jpg" alt="Arroz A la lumbre" onerror="this.remove()"></div>
-            <div class="photo-box"><span>Foto 4</span><img src="foto4.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
-            <div class="photo-box"><span>Foto 5</span><img src="foto5.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
-            <div class="photo-box"><span>Foto 6</span><img src="foto6.jpg" alt="Evento A la lumbre" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 1</span><img src="img/foto1.jpg" alt="Arroces en un evento en El Rocío" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 2</span><img src="img/foto2.jpg" alt="Dos paelleras al fuego" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 3</span><img src="img/foto3.jpg" alt="Arroz con vistas al mar" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 4</span><img src="img/foto4.jpg" alt="Arroz de marisco y arroz de carne en la playa" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 5</span><img src="img/foto5.jpg" alt="Arroz de pollo y costillas" onerror="this.remove()"></div>
+            <div class="photo-box"><span>Foto 6</span><img src="img/foto6.jpg" alt="Arroz de secreto y setas" onerror="this.remove()"></div>
         </div>
     </section>
 
@@ -588,6 +638,7 @@ footer {
 
             <div class="contact-links">
                 <a href="tel:+34644304865">+34 644 30 48 65</a>
+                <a href="tel:+34696183951">+34 696 18 39 51</a>
                 <a href="https://www.instagram.com/arrocesalalumbre/" target="_blank" rel="noopener">@arrocesalalumbre</a>
             </div>
         </div>
